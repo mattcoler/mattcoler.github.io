@@ -52,9 +52,10 @@
 
 - title: "A neural model for CDST: Resonance, attunement, and prosodic transfer in L2 development"
   authors: "Harding, E. & Coler, M."
-  venue: "Dutch Journal of Applied Linguistics, 15"
+  venue: "Dutch Journal of Applied Linguistics, 15. Special issue: ViewPoints: On the dynamics of an academic life (for Wander Lowie)"
   year: 2026
-  url: https://doi.org/10.51751/dujal27654
+  # DOI 10.51751/dujal27654 is printed on the article page but not registered with Crossref (Nov 2026); switch back once it resolves.
+  url: https://dujal.nl/article/view/27654
   categories: [Journal article, Prosody]
 
 - title: "Investigating musical pitch as a cue for resolving prosodic stress ambiguity in artificial speech: Evidence from Dutch and Chinese listeners"
