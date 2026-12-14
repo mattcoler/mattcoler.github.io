@@ -7,6 +7,16 @@
 # Titles, years, venues and DOIs verified against Crossref, ACL Anthology, publisher pages (Nov 2026).
 
 
+# ---------- 2027 ----------
+# Official publication date 12 Jan 2027; page range taken from the proofs.
+- title: "The future of AI in foreign language classrooms: Towards human-centred and multilingual pedagogies"
+  authors: "Coler, M., Neokleous, G. & Duarte, J."
+  venue: "In G. Neokleous & J. Duarte (eds.), Theoretical and Applied Perspectives on Enhancing Foreign Language Learning through the Pedagogical Use of AI, 343–363. Multilingual Matters"
+  year: 2027
+  url: https://www.multilingual-matters.com/page/detail/?K=9781836680505
+  categories: [Book chapter, AI ethics]
+
+
 # ---------- 2026 ----------
 # Title provisional (submitted version was cut off); confirm against camera-ready and add ISCA Archive url when out.
 - title: "Beyond binary classification: A modality-aware mixture-of-experts network for multimodal sarcasm detection"

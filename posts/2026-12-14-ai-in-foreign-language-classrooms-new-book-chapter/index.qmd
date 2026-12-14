@@ -1,0 +1,17 @@
+---
+title: "AI in Foreign Language Classrooms — New book chapter"
+description: "I co-wrote the concluding chapter of a new volume from Multilingual Matters."
+date: 2026-12-14
+categories: [Publication, AI ethics, Teaching]
+image: cover.jpg
+---
+
+![](cover.jpg){fig-alt="Cover of Theoretical and Applied Perspectives on Enhancing Foreign Language Learning through the Pedagogical Use of AI" width="280"}
+
+*[Theoretical and Applied Perspectives on Enhancing Foreign Language Learning through the Pedagogical Use of AI](https://www.multilingual-matters.com/page/detail/?K=9781836680505)*, edited by Georgios Neokleous and Joana Duarte, is printed. Multilingual Matters publishes it on 12 January 2027.
+
+Georgios, Joana and I wrote the concluding chapter, "The Future of AI in Foreign Language Classrooms: Towards Human-Centred and Multilingual Pedagogies". We pull together classroom studies from across the volume, from Norway to Japan. AI helps language learning when teachers keep authority over how it's used, learners are taught to question it, and institutions protect linguistic diversity and data rights. A more sophisticated system won't do that work for them.
+
+And there's plenty we still don't know. Most of the studies are small, and we have little evidence on whether the gains last.
+
+The publisher is offering 50% off to individual buyers with the code `FLAI50` until 31 January 2027.

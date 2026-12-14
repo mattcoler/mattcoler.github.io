@@ -130,7 +130,7 @@ See [Teaching](teaching.qmd) for courses and programs. Highlights: led developme
 
 ## Publications
 
-100+ publications, including 4 books and 15 book chapters. Selected and filterable list on [Publications](publications.qmd); full list on [ORCID](https://orcid.org/0000-0002-7631-5063) and [Google Scholar](https://scholar.google.com/citations?user=zdhKTgEAAAAJ&hl=en).
+100+ publications, including 4 books and 16 book chapters. Selected and filterable list on [Publications](publications.qmd); full list on [ORCID](https://orcid.org/0000-0002-7631-5063) and [Google Scholar](https://scholar.google.com/citations?user=zdhKTgEAAAAJ&hl=en).
 
 **Books**
 
@@ -138,6 +138,10 @@ See [Teaching](teaching.qmd) for courses and programs. Highlights: led developme
 - Dubois, D., Cance, C., Coler, M., Paté, A. & Guastavino, C., eds. (2021). *[Sensory Experiences: Exploring Meaning and the Senses](https://doi.org/10.1075/celcr.24)*. John Benjamins.
 - Avelino, H., Coler, M. & Wetzels, W. L. M., eds. (2016). *[The Phonetics and Phonology of Laryngeal Features in Native American Languages](https://doi.org/10.1163/9789004303218)*. Brill.
 - Coler, M. (2014). *[A Grammar of Muylaq' Aymara: Aymara as Spoken in Southern Peru](https://doi.org/10.1163/9789004284005)*. Brill.
+
+**Recent book chapter**
+
+- Coler, M., Neokleous, G. & Duarte, J. (2027). [The future of AI in foreign language classrooms: Towards human-centred and multilingual pedagogies](https://www.multilingual-matters.com/page/detail/?K=9781836680505). In G. Neokleous & J. Duarte (eds.), *Theoretical and Applied Perspectives on Enhancing Foreign Language Learning through the Pedagogical Use of AI*, 343–363. Multilingual Matters.
 
 **Datasets**
 
