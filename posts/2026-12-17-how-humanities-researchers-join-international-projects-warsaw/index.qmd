@@ -1,0 +1,22 @@
+---
+title: "How Humanities Researchers Join International Projects — Workshop at the University of Warsaw"
+description: "How do you end up in the group that writes the proposal?"
+date: 2026-12-17
+categories: [Teaching, Humanities]
+image: poster.jpg
+---
+On 17 December 2026, I ran a workshop for doctoral candidates at the University of Warsaw's Doctoral School of Humanities on how humanities researchers get into interdisciplinary and international projects. It was over-enrolled.
+
+Proposal writing is covered well elsewhere. I was after the earlier question: how do you end up in the group that writes the proposal?
+
+The European Commission's [first monitoring report](https://data.europa.eu/doi/10.2777/6733555) on social sciences and humanities (SSH) in Horizon Europe has some useful numbers. Under topics flagged for SSH, 88% of projects funded in 2021–2023 had at least one SSH partner, and SSH partners got 25% of the budget. That doesn't tell us who was there when those projects were designed, so we worked on how to be.
+
+We read two real Horizon Europe calls and built consortia from a list of twelve candidate partners. Everyone rewrote their own project in three sentences for someone outside their field, and a partner explained it back while the author kept quiet. It's better to catch the misunderstandings in a seminar room than to hear them from a coordinator.
+
+We ended with each person picking one thing to do this month. For most, the way in is a COST Action, which PhD candidates can apply to join with a short online form.
+
+Whose language a project serves and who owns the material get settled in the first few weeks. You want to be in the room.
+
+Thanks to the Doctoral School for the invitation, and to a sharp and generous group.
+
+![](poster.jpg){fig-alt="Workshop poster in Polish, 'Wejście do pokoju' (Entering the room): a figure walks through a door into a head filled with a maze of red and blue lines" width="480"}

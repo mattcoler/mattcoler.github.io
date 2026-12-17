@@ -124,6 +124,7 @@ COST Actions are EU-funded research networks run by COST (European Cooperation i
 
 ## Teaching
 
+- **2026**: *How Humanities Researchers Join International Projects*, workshop for doctoral candidates, Doctoral School of Humanities, University of Warsaw
 - **2026**: *Research Ethics*, workshop for PhD students, Campus Fryslân Graduate School
 
 See [Teaching](teaching.qmd) for courses and programs. Highlights: led development of the MSc Speech Technology, approved by the Dutch Ministry of Science with a perfect score; Culture 200 student evaluation 8.6/10.
