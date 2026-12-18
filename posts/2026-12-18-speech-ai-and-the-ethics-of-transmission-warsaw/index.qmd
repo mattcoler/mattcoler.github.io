@@ -1,0 +1,20 @@
+---
+title: "Speech AI and the Ethics of Transmission — Opening Talk at the University of Warsaw"
+description: "Third talk in the AI & Marginalized Knowledge Systems workshop series"
+date: 2026-12-18
+categories: [AI ethics, Language diversity, Talk]
+image: poster.jpg
+---
+On 18 December 2026, I gave the opening talk, "Speech AI and the Ethics of Transmission," at [AI & Marginalized Knowledge Systems: Challenges for Research and Society](https://culturalcontinuity.al.uw.edu.pl/ai-and-marginalized-knowledge-systems-challenges-for-research-and-society-december-18-2026/), a hybrid workshop at the University of Warsaw, at Justyna Olko's invitation.
+
+This was the third workshop in the series run by the Center for Research and Practice in Cultural Continuity, where I sit on the board, and my third talk in it. The first was [in Warsaw in June](../2026-06-09-marginalized-knowledge-systems-warsaw/index.qmd), the second [in Tokyo in November](../2026-11-27-who-speaks-for-learners-tokyo/index.qmd). This one combines my last three talks and adds new material. Here's the argument in short.
+
+A minoritized language survives when children, learners and new speakers take it up and pass it on. Speech systems for these languages are rarely tested on those people. Our own Frisian speech recognizer was tested on Common Voice read speech and on recordings of sixteen men over 60. It has no reported results for children, learners or new speakers. For preservation, fluent adults are enough. A tool meant to support transmission needs learners in the test.
+
+Why are they missing? Research ethics and AI law are written for the individual participant, and children and learners are the hardest participants to include. Ethics review has no step for who is missing from a study. A model card, a short document that reports who a system was tested on and how each group scored ([Mitchell et al. 2019](https://arxiv.org/abs/1810.03993)), could add one. I found no committee that requires it, and the EU AI Act asks for this only from high-risk systems.
+
+So who can demand it? Future speakers can't say a decision wronged them, because different decisions would have produced different speakers. But the community has a shared interest in passing its language on, and the children, learners and new speakers affected exist today. Those who build and test speech systems owe them three things: test the intended users or say you haven't, report who was tested, and consult the community as well as getting each participant's consent.
+
+Thanks to Justyna Olko and the Center for organizing, and to everyone who spoke and joined the discussion.
+
+![Workshop poster and programme](poster.jpg){fig-alt="Poster for the AI & Marginalized Knowledge Systems workshop, 18 December 2026, Dobra 72, Room 9, Warsaw, with the full programme" width="600"}
