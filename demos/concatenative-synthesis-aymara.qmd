@@ -1,8 +1,8 @@
 ---
-title: "Concatenative synthesis (Aymara)"
+title: "Concatenative synthesis (Aymara Moqueguano)"
 ---
 
-Build Aymara words from single sounds or from diphones. The pieces are cut from a synthetic voice: eSpeak NG's Quechua, fed with the sounds of Moqueguano Aymara.
+Build Aymara Moqueguano words from single sounds or from diphones. The pieces are cut from a synthetic voice: eSpeak NG's Quechua, fed with its sounds.
 
 ```{=html}
 <style>
