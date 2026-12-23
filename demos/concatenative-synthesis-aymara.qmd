@@ -38,7 +38,7 @@ Build Aymara Moqueguano words from single sounds or from diphones. The pieces ar
 <p class="note">Three vowel phonemes. Near a uvular, /i/ and /u/ are lowered to the allophones [e] and [o]; the page does this when it reads a word.</p>
 
 <footer>
-<p>Spelling follows the Peruvian official alphabet. <i>j</i> is read as [χ] in words with a uvular and as [h] elsewhere. Stress goes on the penultimate vowel, counted on the full form, so a word ending in a consonant is stressed on its last vowel (<i>jiwas</i>). Sentence intonation isn't modelled.</p>
+<p>Orthographic conventions follow the Alfabeto Unificado. <i>j</i> is read as [χ] in words with a uvular and as [h] elsewhere. Stress goes on the penultimate vowel, counted on the full form, so a word ending in a consonant is stressed on its last vowel (<i>jiwas</i>). Sentence intonation isn't modelled.</p>
 <p>Voice: <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3.0). Sound system: <i>Gramática Comunitaria del Aymara Moqueguano</i> (Coler and Banegas-Flores).</p>
 </footer>
 </div>
