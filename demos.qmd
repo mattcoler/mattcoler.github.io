@@ -5,3 +5,4 @@ title: "Demos"
 Small teaching demos about how speech technology works.
 
 - [Concatenative synthesis (English)](demos/concatenative-synthesis.qmd): type a word, then hear it stitched together from single phonemes and from diphones.
+- [Concatenative synthesis (Aymara)](demos/concatenative-synthesis-aymara.qmd): the same idea with the sounds of Moqueguano Aymara, ejectives and all.
