@@ -2,7 +2,7 @@
 title: "Concatenative synthesis (Aymara Moqueguano)"
 ---
 
-Build Aymara Moqueguano words from single sounds or from diphones. The pieces are cut from a synthetic voice: eSpeak NG's Quechua, fed with its sounds.
+Build Aymara Moqueguano words from single sounds or from diphones. The pieces are cut from a synthetic voice. Compare a neural voice trained on Central Aymara with eSpeak NG's rule-based Quechua.
 
 ```{=html}
 <style>
@@ -17,6 +17,9 @@ Build Aymara Moqueguano words from single sounds or from diphones. The pieces ar
 #cdemo #msg{color:var(--bs-link-color)}#cdemo footer{margin-top:2.5rem}
 </style>
 <div id="cdemo">
+<div class="row" role="radiogroup" aria-label="Voice">Voice:
+<label><input type="radio" name="voice" value="mms" checked> Neural</label>
+<label><input type="radio" name="voice" value="units"> eSpeak</label></div>
 <h2>Make a word</h2>
 <input type="text" id="word" value="p'iqi" aria-label="Aymara word or phrase" autocomplete="off" autocapitalize="off" spellcheck="false">
 <div class="row" id="ex"></div>
@@ -25,7 +28,7 @@ Build Aymara Moqueguano words from single sounds or from diphones. The pieces ar
 <div class="row">
 <button id="bPh" disabled>1. Single sounds</button>
 <button id="bDi" disabled>2. Diphones</button>
-<button id="bW" disabled>3. eSpeak, whole word (examples only)</button>
+<button id="bW" disabled>3. Whole word, same voice (examples only)</button>
 </div>
 <canvas id="wave" width="1400" height="180" aria-label="Waveform with join points"></canvas>
 <div id="units"></div>
@@ -39,7 +42,7 @@ Build Aymara Moqueguano words from single sounds or from diphones. The pieces ar
 
 <footer>
 <p>Orthographic conventions follow the Alfabeto Unificado. <i>j</i> is read as [χ] in words with a uvular and as [h] elsewhere. Stress goes on the penultimate vowel, counted on the full form, so a word ending in a consonant is stressed on its last vowel (<i>jiwas</i>). Sentence intonation isn't modelled.</p>
-<p>Voice: <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3.0). Sound system: <i>Gramática Comunitaria del Aymara Moqueguano</i> (Coler and Banegas-Flores).</p>
+<p>Voices: <a href="https://huggingface.co/facebook/mms-tts-ayr">Meta MMS Central Aymara</a> (CC BY-NC 4.0, non-commercial use) and <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3.0). Sound system: <i>Gramática Comunitaria del Aymara Moqueguano</i> (Coler and Banegas-Flores).</p>
 </footer>
 </div>
 <script src="../aymara-demo/g2p.js"></script>
@@ -49,12 +52,15 @@ const IPA={p:'p',ph:'pʰ',"p'":'pʼ',t:'t',th:'tʰ',"t'":'tʼ',ch:'tʃ',chh:'tʃ
 const $=id=>document.getElementById(id);
 let units,rate,pcm,examples,ctx,src,words=[];
 async function load(){
+  const voice=document.querySelector('input[name=voice]:checked').value;
+  $('bPh').disabled=$('bDi').disabled=$('bW').disabled=true;pcm=null;$('msg').textContent='Loading the voice…';
   const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);return r};
-  const [j,b]=await Promise.all([get('../aymara-demo/data/units.json').then(r=>r.json()),get('../aymara-demo/data/units.bin').then(r=>r.arrayBuffer())]);
+  const [j,b]=await Promise.all([get('../aymara-demo/data/'+voice+'.json').then(r=>r.json()),get('../aymara-demo/data/'+voice+'.bin').then(r=>r.arrayBuffer())]);
   ({units,rate,examples}=j);
   const raw=new Uint8Array(b),t=new Float32Array(256);
   for(let i=0;i<256;i++){const x=~i&255,v=(((x&15)<<3)+132)<<((x>>4)&7);t[i]=(x&128?132-v:v-132)/32768}
   pcm=Float32Array.from(raw,v=>t[v]);
+  $('ex').replaceChildren();
   for(const [w,g] of examples){const btn=document.createElement('button');btn.textContent=w;const s=document.createElement('small');s.textContent=' '+g;s.className='note';btn.append(s);btn.onclick=()=>{$('word').value=w;read()};$('ex').append(btn)}
   $('bPh').disabled=$('bDi').disabled=false;read();
 }
@@ -94,7 +100,7 @@ function draw(x,joins){
   for(let i=0;i<W;i++){let lo=0,hi=0;for(let j=Math.floor(i*step);j<(i+1)*step&&j<x.length;j++){lo=Math.min(lo,x[j]);hi=Math.max(hi,x[j])}g.fillRect(i,H/2-hi/peak*H/2,1,Math.max(1,(hi-lo)/peak*H/2))}
   g.fillStyle=getComputedStyle($('msg')).color;for(const j of joins)g.fillRect(j/x.length*W,0,2,H);
 }
-$('bPh').onclick=()=>{const parts=[],names=[];words.forEach((w,i)=>{if(i){parts.push({x:new Float32Array(2200)});names.push('‖')}for(const p of w){parts.push({x:cut(p)});names.push(p)}});play(parts);$('units').textContent=names.join(' + ')};
+$('bPh').onclick=()=>{const parts=[],names=[];words.forEach((w,i)=>{if(i){parts.push({x:new Float32Array(Math.round(rate*.1))});names.push('‖')}for(const p of w){parts.push({x:cut(p)});names.push(p)}});play(parts);$('units').textContent=names.join(' + ')};
 $('bDi').onclick=()=>{const s=['pau',...words.flat(),'pau'];if(s.length<3)return;const names=s.slice(1).map((p,i)=>s[i]+'-'+p);play(names.map(n=>({x:cut(n)})));$('units').textContent=names.join('  ')};
 $('bW').onclick=()=>{play([{x:cut('word:'+$('word').value.trim().toLowerCase())}]);$('units').textContent=''};
 function sound(p,label){const b=document.createElement('button');b.className='ph';b.textContent=label||p;const s=document.createElement('small');s.textContent=IPA[p];b.append(s);b.onclick=()=>{if(pcm)play([{x:cut({a:'á',i:'í',u:'ú'}[p]||p)}])};return b}
@@ -105,7 +111,9 @@ for(const [m,cells] of Object.entries(rows)){const tr=$('cons').insertRow(),h=tr
 $('vow').append(sound('a'),sound('i'),sound('u'));
 $('word').oninput=read;
 $('word').onkeydown=e=>{if(e.key==='Enter'&&pcm)$('bDi').click()};
-load().catch(e=>$('msg').textContent='Could not load the voice data ('+e.message+').');
+const start=()=>load().catch(e=>$('msg').textContent='Could not load the voice data ('+e.message+').');
+for(const r of document.querySelectorAll('input[name=voice]'))r.onchange=start;
+start();
 })();
 </script>
 ```
