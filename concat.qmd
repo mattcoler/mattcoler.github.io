@@ -15,7 +15,7 @@ title: "Gluing speech together"
 #cdemo .acc{color:var(--bs-link-color)}#units{opacity:.7;font-size:.9rem;word-spacing:.4rem}#cdemo footer{margin-top:2.5rem;opacity:.7;font-size:.8rem}
 </style>
 <div id="cdemo">
-<p>Concatenative synthesis builds speech out of recorded pieces. The obvious pieces are phonemes, and they work badly. Diphones, which run from the middle of one sound to the middle of the next, work much better, because they keep the transitions. Listen for yourself.</p>
+<p>Concatenative synthesis builds speech out of recorded pieces. Phonemes seem like the obvious choice, but gluing them together loses the movement from one sound into the next, and that movement helps us tell what we're hearing. Diphones run from the middle of one sound to the middle of the next, so they keep it. Listen for yourself.</p>
 
 <h2>Make a word</h2>
 <input type="text" id="word" value="speech" aria-label="English word or short phrase" autocomplete="off">
