@@ -1,0 +1,176 @@
+---
+title: "Gluing speech together"
+---
+
+```{=html}
+<style>
+#cdemo p.note,#cdemo td.h,#cdemo th{opacity:.7;font-size:.9rem;font-weight:normal}
+#cdemo button,#cdemo input[type=text]{font:inherit;color:inherit;background:transparent;border:1px solid var(--bs-border-color);border-radius:5px;padding:.3rem .7rem}
+#cdemo button{cursor:pointer}#cdemo button:hover{border-color:var(--bs-link-color);color:var(--bs-link-color)}#cdemo button:disabled{opacity:.4;cursor:default}
+#cdemo input[type=text]{width:100%;font-size:1.2rem}
+#cdemo .row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0;align-items:center}#cdemo .row>*{width:auto;flex:0 0 auto;padding-right:.7rem;padding-left:.7rem;margin:0}
+#cdemo .ph{min-width:2.4rem;font-size:1.15rem}#cdemo .ph small{display:block;opacity:.7;font-size:.7rem}
+#cdemo .scroll{overflow-x:auto}#cdemo table{border-collapse:collapse;width:auto}#cdemo td,#cdemo th{padding:.15rem .25rem;border:0;background:transparent}
+#cdemo canvas{width:100%;height:90px;border-bottom:1px solid var(--bs-border-color)}
+#cdemo .acc{color:var(--bs-link-color)}#units{opacity:.7;font-size:.9rem;word-spacing:.4rem}#cdemo footer{margin-top:2.5rem;opacity:.7;font-size:.8rem}
+</style>
+<div id="cdemo">
+<p>Concatenative synthesis builds speech out of recorded pieces. The obvious pieces are phonemes, and they work badly. Diphones, which run from the middle of one sound to the middle of the next, work much better, because they keep the transitions. Listen for yourself.</p>
+
+<h2>Make a word</h2>
+<input type="text" id="word" value="speech" aria-label="English word or short phrase" autocomplete="off">
+<span class="acc"></span>
+<p id="msg" role="status">Loading the voice (a few MB)…</p>
+<div class="row" id="seq"></div>
+<div class="row">
+<button id="bPh" disabled>1. Isolated phonemes</button>
+<button id="bDi" disabled>2. Diphones</button>
+<button id="bSys">3. Your browser's voice</button>
+<button id="bUndo">Delete last sound</button>
+<button id="bClear">Clear</button>
+</div>
+<canvas id="wave" width="1400" height="180" aria-label="Waveform with join points"></canvas>
+<div id="units"></div>
+
+<h2>The sounds of American English</h2>
+<p class="note">Click to hear. Stops like /p/ and /t/ sound odd alone, which is rather the point.</p>
+<label class="note"><input type="checkbox" id="add"> add clicked sounds to the word above</label>
+<div class="scroll"><table id="cons"></table></div>
+<h2>Vowels</h2>
+<div class="row" id="vow"></div>
+
+<footer>
+<p>No pitch or duration modelling: the diphones are played as recorded, so stress and intonation are missing. Button 3 uses whatever voice your device provides. It may be neural, and it reads the text box, so it ignores sounds you add by hand.</p>
+<p>Voice: CMU <i>kal</i> diphones from Festival (<a href="concat-demo/LICENSE-kal.txt">licence</a>), converted from LPC to μ-law audio for this page. Pronunciations: CMUdict (<a href="concat-demo/LICENSE-cmudict.txt">licence</a>).</p>
+</footer>
+</div>
+<script>
+(()=>{
+const IPA={p:'p',b:'b',t:'t',d:'d',k:'k',g:'ɡ',ch:'tʃ',jh:'dʒ',f:'f',v:'v',th:'θ',dh:'ð',s:'s',z:'z',sh:'ʃ',zh:'ʒ',hh:'h',m:'m',n:'n',ng:'ŋ',l:'l',r:'ɹ',w:'w',y:'j',iy:'i',ih:'ɪ',ey:'eɪ',eh:'ɛ',ae:'æ',aa:'ɑ',ao:'ɔ',ow:'oʊ',uh:'ʊ',uw:'u',ah:'ʌ',ax:'ə',er:'ɝ',ay:'aɪ',aw:'aʊ',oy:'ɔɪ'};
+const KEY={iy:'fleece',ih:'kit',ey:'face',eh:'dress',ae:'trap',aa:'lot',ao:'thought',ow:'goat',uh:'foot',uw:'goose',ah:'strut',ax:'about',er:'nurse',ay:'price',aw:'mouth',oy:'choice'};
+window.diphones=()=>diphones();const $=id=>document.getElementById(id);
+let units,pcm,dict,ctx,src,seq=[];
+
+async function load(){
+  const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);return r};
+  const [u,b,d]=await Promise.all([get('concat-demo/data/units.json').then(r=>r.json()),get('concat-demo/data/units.bin').then(r=>r.arrayBuffer()),get('concat-demo/data/dict.json').then(r=>r.json())]);
+  units=u;dict=d;
+  const table=new Float32Array(256);
+  for(let i=0;i<256;i++){const x=~i&255,t=(((x&15)<<3)+132)<<((x>>4)&7);table[i]=(x&128?132-t:t-132)/32768}
+  const raw=new Uint8Array(b);pcm=new Float32Array(raw.length);
+  for(let i=0;i<raw.length;i++)pcm[i]=table[raw[i]];
+  $('bPh').disabled=$('bDi').disabled=false;
+  fromText();
+}
+
+// words -> phones; "pau" separates words
+function fromText(){
+  if(!dict)return;
+  const words=$('word').value.toLowerCase().replace(/’/g,"'").match(/[a-z'\-]+/g)||[];
+  const missing=[];seq=[];
+  for(const w of words){
+    if(!Object.hasOwn(dict,w)){missing.push(w);continue}
+    if(seq.length)seq.push('pau');
+    for(const a of dict[w].split(' ')){const p=a.toLowerCase().replace(/\d/,'');seq.push(a==='AH0'?'ax':p)}
+  }
+  $('msg').textContent=missing.length?'Not in the dictionary: '+missing.join(', ')+'. Try building it from the chart.':'';
+  show();
+}
+
+function show(){
+  $('seq').replaceChildren(...seq.map(p=>{const s=document.createElement('button');s.className='ph';s.textContent=p==='pau'?'‖':IPA[p];if(p!=='pau')s.onclick=()=>play([phone(p)]);return s}));
+  $('units').textContent='';draw(new Float32Array(0),[]);
+}
+
+const cut=(n,from,to)=>{const [o,len,mid]=units[n];return pcm.subarray(o+(from==='mid'?mid:0),o+(to==='mid'?mid:len))};
+
+// a few diphones are absent (e.g. y-pau), so borrow that half from next to a schwa
+const secondHalf=p=>cut(units[p+'-pau']?p+'-pau':p+'-ax',0,'mid');
+const firstHalf=p=>cut(units['pau-'+p]?'pau-'+p:'ax-'+p,'mid');
+
+// an "isolated" phone: its two halves as recorded next to silence
+function phone(p){
+  const a=firstHalf(p),b=secondHalf(p),x=new Float32Array(a.length+b.length);
+  x.set(a);x.set(b,a.length);return {name:IPA[p],x};
+}
+
+// consonant-cluster allophones, following the rules in kal_diphone.scm
+function variants(s){
+  const L=s.slice(),R=s.slice(),stop=['p','t','k','b','d','g'],after=['w','y','l','m','n','p','t','k'];
+  s.forEach((p,i)=>{const prev=s[i-1],next=s[i+1];
+    if(['r','w','y','l'].includes(p)&&stop.includes(prev))R[i]='_'+p;
+    if(after.includes(p)&&prev==='s')R[i]='_'+p;
+    if(p==='s'&&after.includes(next))L[i]='s_';
+    if(p==='hh'&&next==='y')L[i]='hh_';
+    if(p==='y'&&prev==='hh')R[i]='_y';
+    if(stop.includes(p)&&['r','w','y','l'].includes(next))L[i]=p+'_';
+  });
+  return [L,R];
+}
+
+function diphones(){
+  // word breaks block consonant clusters, then drop out so that words run together
+  const marked=['pau',...seq,'pau'],[l,r]=variants(marked);
+  const keep=marked.map((p,i)=>i).filter(i=>marked[i]!=='pau'||i===0||i===marked.length-1);
+  const s=keep.map(i=>marked[i]),L=keep.map(i=>l[i]),R=keep.map(i=>r[i]),out=[],gaps=[];
+  for(let i=0;i<s.length-1;i++){
+    const n=[L[i]+'-'+R[i+1],s[i]+'-'+s[i+1],(s[i]==='ah'?'aa':s[i])+'-'+(s[i+1]==='ah'?'aa':s[i+1])].find(k=>units[k]);
+    if(n){out.push({name:n,x:cut(n)});continue}
+    // no recording: patch it together from the two halves next to silence
+    const a=secondHalf(s[i]),b=firstHalf(s[i+1]),x=new Float32Array(a.length+b.length);
+    x.set(a);x.set(b,a.length);out.push({name:s[i]+'-'+s[i+1]+'*',x});gaps.push(s[i]+'-'+s[i+1]);
+  }
+  $('msg').textContent=gaps.length?'No recording for '+gaps.join(', ')+', so it is patched from halves (*).':'';
+  return out;
+}
+
+// concatenate with a 3 ms fade at each edge to avoid clicks
+function play(parts){
+  const fade=48,x=new Float32Array(parts.reduce((n,p)=>n+p.x.length,0)),joins=[];
+  let at=0;
+  for(const {x:u} of parts){
+    x.set(u,at);
+    for(let i=0;i<Math.min(fade,u.length);i++){x[at+i]*=i/fade;x[at+u.length-1-i]*=i/fade}
+    at+=u.length;joins.push(at);
+  }
+  ctx=ctx||new AudioContext();ctx.resume();
+  if(src)src.stop();
+  const buf=ctx.createBuffer(1,Math.max(x.length,1),16000);buf.copyToChannel(x,0);
+  src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);src.start();
+  draw(x,joins.slice(0,-1));
+}
+
+function draw(x,joins){
+  const c=$('wave'),g=c.getContext('2d'),W=c.width,H=c.height,css=getComputedStyle($('cdemo'));
+  g.clearRect(0,0,W,H);if(!x.length)return;
+  const step=x.length/W;g.fillStyle=css.color;
+  let peak=.01;for(const v of x)peak=Math.max(peak,Math.abs(v));
+  for(let i=0;i<W;i++){let lo=0,hi=0;for(let j=Math.floor(i*step);j<(i+1)*step&&j<x.length;j++){lo=Math.min(lo,x[j]);hi=Math.max(hi,x[j])}
+    g.fillRect(i,H/2-hi/peak*H/2,1,Math.max(1,(hi-lo)/peak*H/2))}
+  g.fillStyle=getComputedStyle($('word').parentNode.querySelector('.acc')).color;for(const j of joins)g.fillRect(j/x.length*W,0,2,H);
+}
+
+function sound(p){
+  const b=document.createElement('button');b.className='ph';b.textContent=IPA[p];
+  if(KEY[p]){const s=document.createElement('small');s.textContent=KEY[p];b.append(s)}
+  b.onclick=()=>{if(!pcm)return;if($('add').checked){seq.push(p);show()}play([phone(p)])};
+  return b;
+}
+const places=['Bilabial','Labio&shy;dental','Dental','Alveolar','Post&shy;alveolar','Palatal','Velar','Glottal'];
+const rows={Plosive:['p b','','','t d','','','k g',''],Affricate:['','','','','ch jh','','',''],Fricative:['','f v','th dh','s z','sh zh','','','hh'],Nasal:['m','','','n','','','ng',''],Approximant:['w','','','r','','y','',''],Lateral:['','','','l','','','','']};
+$('cons').innerHTML='<tr><th></th>'+places.map(p=>'<th>'+p+'</th>').join('')+'</tr>';
+for(const [m,cells] of Object.entries(rows)){const tr=$('cons').insertRow();const h=tr.insertCell();h.textContent=m;h.className='h';
+  for(const c of cells){const td=tr.insertCell();td.style.whiteSpace='nowrap';c&&td.append(...c.split(' ').map(sound))}}
+$('vow').append(...Object.keys(KEY).map(sound));
+
+$('word').oninput=fromText;
+$('word').onkeydown=e=>{if(e.key==='Enter'&&pcm&&seq.length)$('bDi').click()};
+$('bPh').onclick=()=>{const parts=seq.map(p=>p==='pau'?{name:'‖',x:new Float32Array(1600)}:phone(p));if(!parts.length)return;play(parts);$('units').textContent=parts.map(p=>p.name).join(' + ')};
+$('bDi').onclick=()=>{if(!seq.length)return;const parts=diphones();play(parts);$('units').textContent=parts.map(p=>p.name).join('  ')};
+$('bSys').onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('word').value);u.lang='en-US';speechSynthesis.speak(u)};
+$('bUndo').onclick=()=>{seq.pop();show()};
+$('bClear').onclick=()=>{seq=[];$('word').value='';$('msg').textContent='';show()};
+load().catch(e=>$('msg').textContent='Could not load the voice data ('+e.message+'). Serve the folder over http.');
+})();
+</script>
+```

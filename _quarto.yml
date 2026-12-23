@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - concat-demo/**
   pre-render: _check_publications.py
   render:
     - "*.qmd"
@@ -20,6 +22,8 @@ website:
       - ai-ethics.qmd
       - publications.qmd
       - teaching.qmd
+      - text: Demo
+        href: concat.qmd
       - text: CV
         href: cv.qmd
       - news.qmd
