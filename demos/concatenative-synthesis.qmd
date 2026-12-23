@@ -4,7 +4,7 @@ aliases:
   - /concat.html
 ---
 
-A teaching demo of an older method. It isn't part of my current research.
+Build words from snippets of recorded speech, the way many synthesizers did for decades.
 
 ## A bit of history
 
