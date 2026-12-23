@@ -1,6 +1,16 @@
 ---
-title: "Gluing speech together"
+title: "Concatenative synthesis (English)"
+aliases:
+  - /concat.html
 ---
+
+A teaching demo of an older method. It isn't part of my current research.
+
+## A bit of history
+
+The idea of building new utterances from recorded fragments is old by computing standards. In 1958, Peterson, Wang and Sivertsen [described how it might be done](https://research.polyu.edu.hk/en/publications/segmentation-techniques-in-speech-synthesis/). Dixon and Maxey built a diphone system on a formant synthesiser in 1968, and in 1977 Joe Olive [concatenated diphones stored with linear prediction](https://acousticstoday.org/?p=5085). By the 1990s, *unit selection* was picking the best-fitting pieces from large recorded databases. Neural synthesis has since taken over much of the field.
+
+The voice below is *kal*, a diphone voice from 1998.
 
 ```{=html}
 <style>
@@ -41,7 +51,7 @@ title: "Gluing speech together"
 
 <footer>
 <p>No pitch or duration modelling: the diphones are played as recorded, so stress and intonation are missing. Button 3 uses whatever voice your device provides. It may be neural, and it reads the text box, so it ignores sounds you add by hand.</p>
-<p>Voice: CMU <i>kal</i> diphones from Festival (<a href="concat-demo/LICENSE-kal.txt">licence</a>), converted from LPC to μ-law audio for this page. Pronunciations: CMUdict (<a href="concat-demo/LICENSE-cmudict.txt">licence</a>).</p>
+<p>Voice: CMU <i>kal</i> diphones from Festival (<a href="../concat-demo/LICENSE-kal.txt">licence</a>), converted from LPC to μ-law audio for this page. Pronunciations: CMUdict (<a href="../concat-demo/LICENSE-cmudict.txt">licence</a>).</p>
 </footer>
 </div>
 <script>
@@ -53,7 +63,7 @@ let units,pcm,dict,ctx,src,seq=[];
 
 async function load(){
   const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);return r};
-  const [u,b,d]=await Promise.all([get('concat-demo/data/units.json').then(r=>r.json()),get('concat-demo/data/units.bin').then(r=>r.arrayBuffer()),get('concat-demo/data/dict.json').then(r=>r.json())]);
+  const [u,b,d]=await Promise.all([get('../concat-demo/data/units.json').then(r=>r.json()),get('../concat-demo/data/units.bin').then(r=>r.arrayBuffer()),get('../concat-demo/data/dict.json').then(r=>r.json())]);
   units=u;dict=d;
   const table=new Float32Array(256);
   for(let i=0;i<256;i++){const x=~i&255,t=(((x&15)<<3)+132)<<((x>>4)&7);table[i]=(x&128?132-t:t-132)/32768}

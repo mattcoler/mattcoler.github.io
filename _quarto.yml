@@ -6,6 +6,7 @@ project:
   pre-render: _check_publications.py
   render:
     - "*.qmd"
+    - "demos/*.qmd"
     - "!README.md"
 
 website:
@@ -22,8 +23,8 @@ website:
       - ai-ethics.qmd
       - publications.qmd
       - teaching.qmd
-      - text: Demo
-        href: concat.qmd
+      - text: Demos
+        href: demos.qmd
       - text: CV
         href: cv.qmd
       - news.qmd
