@@ -18,6 +18,8 @@ button,#msg{border:1px solid #ccc;border-radius:18px;background:#fff;padding:8px
 #q{flex:1;min-width:0;border:1px solid #ccc;border-radius:18px;padding:8px 14px;font:16px system-ui,sans-serif}
 #results{width:100%;max-height:45vh;overflow:auto;background:#fff;border:1px solid #ccc;border-radius:12px}
 #results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;border-radius:0}
+.nolabels .street{display:none}
+.leaflet-tile-pane{filter:grayscale(1) contrast(.8) brightness(1.1)}
 .street{background:none;border:0;box-shadow:none;color:#999;font-size:11px;padding:0}.street:before{display:none}
 </style>
 </head>
@@ -29,14 +31,16 @@ button,#msg{border:1px solid #ccc;border-radius:18px;background:#fff;padding:8px
 <span id="msg">Loading map…</span></div>
 <div class="bar" id="bottom">
 <button id="here">Where am I?</button><button id="undo">Undo</button>
-<button id="save">Back up</button><button id="open">Restore</button>
+<button id="save">Back up</button><button id="open">Restore</button><button id="reset">Start over</button>
 <input type="file" id="file" accept=".json" hidden>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const KEY='heatmap-v1', $=id=>document.getElementById(id);
+const KEY='heatmap-v2', $=id=>document.getElementById(id);
 const say=t=>$('msg').textContent=t;
 let pins={};
+// One-time wipe of the first round of test pins.
+try{localStorage.removeItem('heatmap-v1')}catch(e){}
 try{pins=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const history=[];
 
@@ -57,8 +61,10 @@ function draw(){
   heat.clearLayers();
   for(const [id,p] of Object.entries(pins)){
     const style={color:colour(p.n),fillColor:colour(p.n),fillOpacity:.9,weight:1};
-    const layer=p.shape?L.polygon(p.shape,style):L.circle(p.at,{...style,radius:3});
-    layer.on('click',e=>{L.DomEvent.stop(e);add(id,p)}).addTo(heat);
+    const at=p.at||L.latLngBounds(p.shape).getCenter();
+    const layer=map.getZoom()<16?L.circleMarker(at,{...style,radius:5,color:'#fff'})
+      :p.shape?L.polygon(p.shape,style):L.circle(p.at,{...style,radius:3});
+    layer.on('click',e=>{L.DomEvent.stop(e);map.getZoom()<16?map.setView(at,17):add(id,p)}).addTo(heat);
   }
 }
 function add(id,p){
@@ -94,7 +100,7 @@ async function fetchMap(q){
 }
 async function load(){
   if(busy)return;
-  if(map.getZoom()<16)return say('Zoom in to see buildings');
+  if(map.getZoom()<16)return say('Zoom in to pin');
   const view=map.getBounds();
   if(loaded.some(b=>b.contains(view)))return;
   busy=true;say('Loading map…');
@@ -197,7 +203,23 @@ $('search').onsubmit=async e=>{
 $('q').oninput=close;
 map.on('click movestart',close);
 L.DomEvent.disableClickPropagation($('top'));L.DomEvent.disableScrollPropagation($('top'));
-draw();load();
+// Far out: a plain greyed map and your pins. Close up: buildings you can tap.
+const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,referrerPolicy:'strict-origin-when-cross-origin'});
+function restyle(){
+  const z=map.getZoom(), far=z<16;
+  map.getContainer().classList.toggle('nolabels',z<17);
+  if(far){map.removeLayer(base);tiles.addTo(map)}
+  else{map.removeLayer(tiles);base.addTo(map)}
+  draw();
+}
+map.on('zoomend',restyle);
+
+let armed=0;
+$('reset').onclick=()=>{
+  if(Date.now()-armed>4000){armed=Date.now();return say('Tap Start over again to erase all pins')}
+  pins={};history.length=0;armed=0;persist();draw();say('All pins erased');
+};
+restyle();load();
 </script>
 </body>
 </html>
