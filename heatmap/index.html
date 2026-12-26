@@ -19,7 +19,7 @@ button,#msg{border:1px solid #ccc;border-radius:18px;background:#fff;padding:8px
 #results{width:100%;max-height:45vh;overflow:auto;background:#fff;border:1px solid #ccc;border-radius:12px}
 #results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;border-radius:0}
 .nolabels .street{display:none}
-.leaflet-tile-pane{filter:grayscale(1) sepia(.2) contrast(.85) brightness(1.06)}
+.leaflet-tile-pane{filter:grayscale(1) contrast(.8) brightness(1.1)}
 .street{background:none;border:0;box-shadow:none;color:#999;font-size:11px;padding:0}.street:before{display:none}
 </style>
 </head>
@@ -62,7 +62,13 @@ function draw(){
   for(const [id,p] of Object.entries(pins)){
     const style={color:colour(p.n),fillColor:colour(p.n),fillOpacity:.9,weight:1};
     const at=p.at||L.latLngBounds(p.shape).getCenter();
-    const layer=map.getZoom()<16?L.circleMarker(at,{...style,radius:5,color:'#fff'})
+    // Keep the building's own shape at every zoom; use a dot only once it's too small to see.
+    let tiny=map.getZoom()<16;
+    if(p.shape&&tiny){
+      const b=L.latLngBounds(p.shape), a=map.latLngToContainerPoint(b.getNorthWest()), z=map.latLngToContainerPoint(b.getSouthEast());
+      tiny=Math.max(z.x-a.x,z.y-a.y)<8;
+    }
+    const layer=tiny?L.circleMarker(at,{...style,radius:5,color:'#fff'})
       :p.shape?L.polygon(p.shape,style):L.circle(p.at,{...style,radius:3});
     layer.on('click',e=>{L.DomEvent.stop(e);map.getZoom()<16?map.setView(at,17):add(id,p)}).addTo(heat);
   }
