@@ -14,12 +14,19 @@ html,body{margin:0;height:100%;font:14px system-ui,sans-serif;color:#222}
 #top{top:8px;left:56px}#bottom{bottom:28px}
 button,#msg{border:1px solid #ccc;border-radius:18px;background:#fff;padding:8px 14px;font:inherit}
 .me{width:14px;height:14px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 4px #0008}
+#search{display:flex;gap:6px;width:100%}
+#q{flex:1;min-width:0;border:1px solid #ccc;border-radius:18px;padding:8px 14px;font:16px system-ui,sans-serif}
+#results{width:100%;max-height:45vh;overflow:auto;background:#fff;border:1px solid #ccc;border-radius:12px}
+#results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;border-radius:0}
 .street{background:none;border:0;box-shadow:none;color:#999;font-size:11px;padding:0}.street:before{display:none}
 </style>
 </head>
 <body>
 <div id="map"></div>
-<div class="bar" id="top"><span id="msg">Loading map…</span></div>
+<div class="bar" id="top">
+<form id="search"><input id="q" type="search" placeholder="Search places or addresses" aria-label="Search places or addresses" enterkeyhint="search"><button>Search</button></form>
+<div id="results" hidden></div>
+<span id="msg">Loading map…</span></div>
 <div class="bar" id="bottom">
 <button id="here">Where am I?</button><button id="undo">Undo</button>
 <button id="save">Back up</button><button id="open">Restore</button>
@@ -97,6 +104,7 @@ async function load(){
     const r=await fetchMap(q);
     render((await r.json()).elements);
     loaded.push(b);draw();say('Tap a building or a spot');
+    setTimeout(load,1000);
   }catch(e){say('Map didn\'t load ('+e.message+'). Move the map to retry.')}
   busy=false;
 }
@@ -162,6 +170,33 @@ $('file').onchange=async e=>{
   }catch(err){say("That isn't a backup file")}
   e.target.value='';
 };
+// Searches only when you press Search (the free OpenStreetMap service forbids search-as-you-type).
+let lastSearch=0;
+const list=$('results'), close=()=>{list.hidden=true;list.textContent=''};
+$('search').onsubmit=async e=>{
+  e.preventDefault();
+  const text=$('q').value.trim();
+  if(!text||Date.now()-lastSearch<1100)return;
+  lastSearch=Date.now();close();$('q').blur();say('Searching…');
+  const b=map.getBounds();
+  const params=new URLSearchParams({format:'jsonv2',limit:6,q:text,viewbox:[b.getWest(),b.getNorth(),b.getEast(),b.getSouth()].join(',')});
+  try{
+    const r=await fetch('https://nominatim.openstreetmap.org/search?'+params);
+    if(!r.ok)throw 0;
+    const found=await r.json();
+    if(!found.length)return say('Nothing found. Try adding the city.');
+    for(const f of found){
+      const item=document.createElement('button');
+      item.type='button';item.textContent=f.display_name;
+      item.onclick=()=>{close();map.setView([+f.lat,+f.lon],19);say('Tap the building or spot to pin')};
+      list.append(item);
+    }
+    list.hidden=false;say('Choose a result');
+  }catch(err){say('Search failed. Try again in a moment.')}
+};
+$('q').oninput=close;
+map.on('click movestart',close);
+L.DomEvent.disableClickPropagation($('top'));L.DomEvent.disableScrollPropagation($('top'));
 draw();load();
 </script>
 </body>
