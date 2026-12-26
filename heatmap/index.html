@@ -19,7 +19,7 @@ button,#msg{border:1px solid #ccc;border-radius:18px;background:#fff;padding:8px
 #results{width:100%;max-height:45vh;overflow:auto;background:#fff;border:1px solid #ccc;border-radius:12px}
 #results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;border-radius:0}
 .nolabels .street{display:none}
-.leaflet-tile-pane{filter:grayscale(1) contrast(.8) brightness(1.1)}
+.leaflet-tile-pane{filter:grayscale(1) sepia(.2) contrast(.85) brightness(1.06)}
 .street{background:none;border:0;box-shadow:none;color:#999;font-size:11px;padding:0}.street:before{display:none}
 </style>
 </head>
@@ -211,6 +211,7 @@ function restyle(){
   if(far){map.removeLayer(base);tiles.addTo(map)}
   else{map.removeLayer(tiles);base.addTo(map)}
   draw();
+  if(!far&&$('msg').textContent==='Zoom in to pin')say('Tap a building or a spot');
 }
 map.on('zoomend',restyle);
 
