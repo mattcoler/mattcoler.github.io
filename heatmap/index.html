@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where I've Been</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+html,body{margin:0;height:100%;font:14px system-ui,sans-serif;color:#222}
+#map{position:absolute;inset:0;background:#faf8f4}
+.bar{position:absolute;z-index:1000;left:8px;right:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;pointer-events:none}
+.bar>*{pointer-events:auto}
+#top{top:8px;left:56px}#bottom{bottom:28px}
+button,#msg{border:1px solid #ccc;border-radius:18px;background:#fff;padding:8px 14px;font:inherit}
+.street{background:none;border:0;box-shadow:none;color:#999;font-size:11px;padding:0}.street:before{display:none}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="bar" id="top"><span id="msg">Loading map…</span></div>
+<div class="bar" id="bottom">
+<button id="here">Pin where I am</button><button id="undo">Undo</button>
+<button id="save">Back up</button><button id="open">Restore</button>
+<input type="file" id="file" accept=".json" hidden>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const KEY='heatmap-v1', $=id=>document.getElementById(id);
+const say=t=>$('msg').textContent=t;
+let pins={};
+try{pins=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const history=[];
+
+const map=L.map('map',{preferCanvas:true,maxZoom:20,doubleClickZoom:false}).setView([52.3675,4.8570],17);
+map.attributionControl.addAttribution('Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors');
+map.createPane('heat').style.zIndex=450;
+const base=L.layerGroup().addTo(map), heat=L.layerGroup().addTo(map), hr=L.canvas({pane:'heat'});
+
+// Every pin adds heat; early repeats show most (log scale, full red at 100).
+function colour(n){
+  const t=Math.min(1,Math.log(n)/Math.log(100));
+  return `hsl(${42-42*t},95%,${68-30*t}%)`;
+}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(pins))}
+  catch(e){say("This browser isn't saving. Use Back up.")}
+}
+function draw(){
+  heat.clearLayers();
+  for(const [id,p] of Object.entries(pins)){
+    const style={renderer:hr,color:colour(p.n),fillColor:colour(p.n),fillOpacity:.9,weight:1};
+    const layer=p.shape?L.polygon(p.shape,style):L.circle(p.at,{...style,radius:3});
+    layer.on('click',e=>{L.DomEvent.stop(e);add(id,p)}).addTo(heat);
+  }
+}
+function add(id,p){
+  const old=pins[id];
+  pins[id]=old?{...old,n:old.n+1}:{...p,n:1};
+  history.push(id);persist();draw();
+  const n=pins[id].n;
+  say(`${pins[id].name||'Pinned'}: ${n} pin${n>1?'s':''}`);
+}
+const dot=(ll,name)=>add(`d:${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}`,{at:[ll.lat,ll.lng],name});
+
+// Tap on open ground: reuse a dot within 4 m, otherwise make a new one.
+map.on('click',e=>{
+  if(map.getZoom()<16)return say('Zoom in to pin');
+  const near=Object.entries(pins).find(([,p])=>p.at&&map.distance(p.at,e.latlng)<4);
+  near?add(near[0],near[1]):dot(e.latlng);
+});
+
+const done=new Set(), loaded=[];
+let busy=false;
+// Try each public server in turn.
+const SERVERS=['https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter'];
+async function fetchMap(q){
+  const errors=[];
+  for(const url of SERVERS){
+    try{
+      const r=await fetch(url,{method:'POST',body:new URLSearchParams({data:q}),signal:AbortSignal.timeout(30000)});
+      if(r.ok)return r;
+      errors.push(new URL(url).host+' '+r.status);
+    }catch(e){errors.push(new URL(url).host+' unreachable')}
+  }
+  throw new Error(errors.join(', '));
+}
+async function load(){
+  if(busy)return;
+  if(map.getZoom()<16)return say('Zoom in to see buildings');
+  const view=map.getBounds();
+  if(loaded.some(b=>b.contains(view)))return;
+  busy=true;say('Loading map…');
+  const b=view.pad(.3), box=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].join(',');
+  const q=`[out:json][timeout:25];(way[building](${box});way[highway](${box});node[shop][name](${box});node[amenity][name](${box}););out geom;`;
+  try{
+    const r=await fetchMap(q);
+    render((await r.json()).elements);
+    loaded.push(b);say('Tap a building or a spot');
+  }catch(e){say('Map didn\'t load ('+e.message+'). Move the map to retry.')}
+  busy=false;
+}
+function render(elements){
+  for(const el of elements){
+    const id=el.type[0]+el.id, t=el.tags||{};
+    if(done.has(id))continue;
+    done.add(id);
+    const name=t.name||(t['addr:street']?`${t['addr:street']} ${t['addr:housenumber']||''}`:'');
+    if(el.type==='node'){
+      L.circleMarker([el.lat,el.lon],{radius:3,color:'#777',weight:1,fillColor:'#fff',fillOpacity:1})
+        .bindTooltip(t.name).on('click',e=>{L.DomEvent.stop(e);add(id,{at:[el.lat,el.lon],name:t.name})}).addTo(base);
+      continue;
+    }
+    const line=el.geometry.map(g=>[g.lat,g.lon]);
+    if(t.building){
+      L.polygon(line,{color:'#c9c2b6',weight:1,fillColor:'#ebe6dc',fillOpacity:1})
+        .on('click',e=>{L.DomEvent.stop(e);add(id,{shape:line,name})}).addTo(base);
+    }else{
+      const road=L.polyline(line,{color:'#ddd6ca',weight:3,interactive:false}).addTo(base);
+      if(t.name&&!done.has('s:'+t.name)){done.add('s:'+t.name);road.bindTooltip(t.name,{permanent:true,direction:'center',className:'street'})}
+    }
+  }
+}
+map.on('moveend',load);
+
+$('here').onclick=()=>{
+  if(!navigator.geolocation)return say('No location in this browser');
+  say('Finding you…');
+  navigator.geolocation.getCurrentPosition(
+    p=>{map.setView([p.coords.latitude,p.coords.longitude],19);say('Tap the right building')},
+    ()=>say('Location unavailable. Tap the map instead.'),{enableHighAccuracy:true,timeout:10000});
+};
+$('undo').onclick=()=>{
+  const id=history.pop();
+  if(!id)return say('Nothing to undo');
+  if(pins[id]&&--pins[id].n<1)delete pins[id];
+  persist();draw();say('Removed one pin');
+};
+$('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(pins)],{type:'application/json'}));
+  a.download='my-pins.json';a.click();
+};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  try{
+    const data=JSON.parse(await e.target.files[0].text());
+    if(!Object.values(data).every(p=>p.n>0&&(p.at||p.shape)))throw 0;
+    pins=data;history.length=0;persist();draw();say('Restored');
+  }catch(err){say("That isn't a backup file")}
+  e.target.value='';
+};
+draw();load();
+</script>
+</body>
+</html>

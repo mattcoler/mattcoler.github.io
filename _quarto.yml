@@ -4,6 +4,7 @@ project:
   resources:
     - concat-demo/**
     - aymara-demo/**
+    - heatmap/**
   pre-render: _check_publications.py
   render:
     - "*.qmd"
