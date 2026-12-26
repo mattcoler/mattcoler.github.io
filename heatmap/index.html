@@ -13,6 +13,7 @@ html,body{margin:0;height:100%;font:14px system-ui,sans-serif;color:#222}
 .bar>*{pointer-events:auto}
 #top{top:8px;left:56px}#bottom{bottom:28px}
 button,#msg{border:1px solid #ccc;border-radius:18px;background:#fff;padding:8px 14px;font:inherit}
+.me{width:14px;height:14px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 4px #0008}
 .street{background:none;border:0;box-shadow:none;color:#999;font-size:11px;padding:0}.street:before{display:none}
 </style>
 </head>
@@ -20,7 +21,7 @@ button,#msg{border:1px solid #ccc;border-radius:18px;background:#fff;padding:8px
 <div id="map"></div>
 <div class="bar" id="top"><span id="msg">Loading map…</span></div>
 <div class="bar" id="bottom">
-<button id="here">Pin where I am</button><button id="undo">Undo</button>
+<button id="here">Where am I?</button><button id="undo">Undo</button>
 <button id="save">Back up</button><button id="open">Restore</button>
 <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -34,8 +35,7 @@ const history=[];
 
 const map=L.map('map',{preferCanvas:true,maxZoom:20,doubleClickZoom:false}).setView([52.3675,4.8570],17);
 map.attributionControl.addAttribution('Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors');
-map.createPane('heat').style.zIndex=450;
-const base=L.layerGroup().addTo(map), heat=L.layerGroup().addTo(map), hr=L.canvas({pane:'heat'});
+const base=L.layerGroup().addTo(map), heat=L.layerGroup().addTo(map);
 
 // Every pin adds heat; early repeats show most (log scale, full red at 100).
 function colour(n){
@@ -49,7 +49,7 @@ function persist(){
 function draw(){
   heat.clearLayers();
   for(const [id,p] of Object.entries(pins)){
-    const style={renderer:hr,color:colour(p.n),fillColor:colour(p.n),fillOpacity:.9,weight:1};
+    const style={color:colour(p.n),fillColor:colour(p.n),fillOpacity:.9,weight:1};
     const layer=p.shape?L.polygon(p.shape,style):L.circle(p.at,{...style,radius:3});
     layer.on('click',e=>{L.DomEvent.stop(e);add(id,p)}).addTo(heat);
   }
@@ -96,7 +96,7 @@ async function load(){
   try{
     const r=await fetchMap(q);
     render((await r.json()).elements);
-    loaded.push(b);say('Tap a building or a spot');
+    loaded.push(b);draw();say('Tap a building or a spot');
   }catch(e){say('Map didn\'t load ('+e.message+'). Move the map to retry.')}
   busy=false;
 }
@@ -123,12 +123,24 @@ function render(elements){
 }
 map.on('moveend',load);
 
+// Shows your position on screen only; nothing about it is saved.
+let watching=null, me, ring, centre=false;
+function showMe(p){
+  const at=[p.coords.latitude,p.coords.longitude], m=p.coords.accuracy;
+  if(!me){
+    ring=L.circle(at,{radius:m,color:'#1a73e8',weight:1,fillOpacity:.08,interactive:false}).addTo(map);
+    me=L.marker(at,{icon:L.divIcon({className:'me',iconSize:[20,20]}),interactive:false,keyboard:false}).addTo(map);
+  }
+  me.setLatLng(at);ring.setLatLng(at).setRadius(m);
+  if(centre){centre=false;map.setView(at,18);say(`You're within about ${Math.round(m)} m. Tap to pin.`)}
+}
 $('here').onclick=()=>{
   if(!navigator.geolocation)return say('No location in this browser');
-  say('Finding you…');
-  navigator.geolocation.getCurrentPosition(
-    p=>{map.setView([p.coords.latitude,p.coords.longitude],19);say('Tap the right building')},
-    ()=>say('Location unavailable. Tap the map instead.'),{enableHighAccuracy:true,timeout:10000});
+  centre=true;say('Finding you…');
+  if(watching!==null)navigator.geolocation.clearWatch(watching);
+  watching=navigator.geolocation.watchPosition(showMe,
+    e=>{if(e.code===1||centre){centre=false;say(e.code===1?'Location is blocked. Allow it in your settings.':'Location unavailable. Try again.')}},
+    {enableHighAccuracy:true,timeout:15000});
 };
 $('undo').onclick=()=>{
   const id=history.pop();
