@@ -58,7 +58,7 @@ function persist(){
 function draw(){
   heat.clearLayers();
   for(const [id,p] of Object.entries(pins)){
-    if(!p.shape)continue; // buildings only; older dots stay saved but hidden
+    if(!p.shape)continue; // outlines only; older dots stay saved but hidden
     const style={color:colour(p.n),fillColor:colour(p.n),fillOpacity:.9,weight:1};
     const at=p.at||L.latLngBounds(p.shape).getCenter();
     // Keep the building's own shape at every zoom; use a dot only once it's too small to see.
@@ -69,8 +69,10 @@ function draw(){
     }
     const layer=tiny?L.circleMarker(at,{...style,radius:5,color:'#fff'})
       :p.shape?L.polygon(p.shape,style):L.circle(p.at,{...style,radius:3});
+    if(p.park&&!tiny)layer.isArea=true;
     layer.on('click',e=>{L.DomEvent.stop(e);map.getZoom()<16?map.setView(at,17):add(id,p)}).addTo(heat);
   }
+  stack();
 }
 function add(id,p){
   const old=pins[id];
@@ -79,10 +81,38 @@ function add(id,p){
   const n=pins[id].n;
   say(`${pins[id].name||'Pinned'}: ${n} pin${n>1?'s':''}`);
 }
-// Only buildings can be pinned.
-map.on('click',()=>say(map.getZoom()<16?'Zoom in to pin':'Tap a building'));
+// Only buildings, parks and squares can be pinned.
+map.on('click',()=>say(map.getZoom()<16?'Zoom in to pin':'Tap a building or park'));
 
-const done=new Set(), loaded=[];
+const done=new Set(), loaded=[], areas=[];
+const isArea=t=>/^(park|playground)$/.test(t.leisure)||t.place==='square'||t.amenity==='marketplace'||(t.highway==='pedestrian'&&t.area==='yes');
+const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+
+// A large park can come in several pieces: join them end to end into closed outlines.
+function rings(members){
+  const parts=members.filter(m=>m.role!=='inner'&&m.geometry).map(m=>m.geometry.map(g=>[g.lat,g.lon]));
+  const out=[];
+  while(parts.length){
+    let ring=parts.shift();
+    while(!same(ring[0],ring[ring.length-1])){
+      const end=ring[ring.length-1];
+      const i=parts.findIndex(p=>same(p[0],end)||same(p[p.length-1],end));
+      if(i<0)break;
+      const [next]=parts.splice(i,1);
+      if(!same(next[0],end))next.reverse();
+      ring=ring.concat(next.slice(1));
+    }
+    if(ring.length>3&&same(ring[0],ring[ring.length-1]))out.push([ring]);
+  }
+  return out;
+}
+
+// Parks sit under paths and buildings; smaller areas stay on top of bigger ones.
+function stack(){
+  const list=areas.filter(l=>map.hasLayer(l)).map(l=>({l,size:map.distance(l.getBounds().getSouthWest(),l.getBounds().getNorthEast()),base:1}));
+  heat.eachLayer(l=>{if(l.isArea)list.push({l,size:map.distance(l.getBounds().getSouthWest(),l.getBounds().getNorthEast()),base:0})});
+  list.sort((a,b)=>a.size-b.size||a.base-b.base).forEach(x=>x.l.bringToBack());
+}
 let busy=false;
 // Try each public server in turn.
 const SERVERS=['https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter'];
@@ -104,11 +134,11 @@ async function load(){
   if(loaded.some(b=>b.contains(view)))return;
   busy=true;say('Loading map…');
   const b=view.pad(.3), box=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].join(',');
-  const q=`[out:json][timeout:25];(way[building](${box});way[highway](${box}););out geom;`;
+  const q=`[out:json][timeout:25];(way[building](${box});way[highway](${box});way[leisure~"^(park|playground)$"](${box});relation[leisure=park](${box});way[place=square](${box});relation[place=square](${box});way[amenity=marketplace](${box}););out geom;`;
   try{
     const r=await fetchMap(q);
     render((await r.json()).elements);
-    loaded.push(b);draw();say('Tap a building');
+    loaded.push(b);draw();say('Tap a building or park');
     setTimeout(load,1000);
   }catch(e){say('Map didn\'t load ('+e.message+'). Move the map to retry.')}
   busy=false;
@@ -119,7 +149,13 @@ function render(elements){
     if(done.has(id))continue;
     done.add(id);
     const name=t.name||(t['addr:street']?`${t['addr:street']} ${t['addr:housenumber']||''}`:'');
+    const area=(shape)=>{
+      areas.push(L.polygon(shape,{color:'#cfd6c2',weight:1,fillColor:'#e6eadc',fillOpacity:1})
+        .on('click',e=>{L.DomEvent.stop(e);add(id,{shape,name,park:true})}).addTo(base));
+    };
+    if(el.type==='relation'){const r=rings(el.members||[]);if(r.length&&isArea(t))area(r);continue}
     const line=el.geometry.map(g=>[g.lat,g.lon]);
+    if(!t.building&&isArea(t)&&same(line[0],line[line.length-1])){area(line);continue}
     if(t.building){
       L.polygon(line,{color:'#c9c2b6',weight:1,fillColor:'#ebe6dc',fillOpacity:1})
         .on('click',e=>{L.DomEvent.stop(e);add(id,{shape:line,name})}).addTo(base);
@@ -188,7 +224,7 @@ $('search').onsubmit=async e=>{
     for(const f of found){
       const item=document.createElement('button');
       item.type='button';item.textContent=f.display_name;
-      item.onclick=()=>{close();map.setView([+f.lat,+f.lon],19);say('Tap the building to pin')};
+      item.onclick=()=>{close();map.setView([+f.lat,+f.lon],19);say('Tap the building or park to pin')};
       list.append(item);
     }
     list.hidden=false;say('Choose a result');
@@ -205,7 +241,7 @@ function restyle(){
   if(far){map.removeLayer(base);tiles.addTo(map)}
   else{map.removeLayer(tiles);base.addTo(map)}
   draw();
-  if(!far&&$('msg').textContent==='Zoom in to pin')say('Tap a building');
+  if(!far&&$('msg').textContent==='Zoom in to pin')say('Tap a building or park');
 }
 map.on('zoomend',restyle);
 
