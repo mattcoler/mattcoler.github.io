@@ -4,10 +4,10 @@ date: 2025-10-17
 categories: [Keynote, Language diversity, Talk]
 image: https://i.postimg.cc/4NKWdmBz/251017.png
 ---
-On 17 October 2025, I gave the keynote “Speaking Machines and Living Languages” at [Breakthroughs: Cutting-edge research in the humanities and social sciences](https://inicjatywadoskonalosci.uw.edu.pl/en/breakthroughs-2025/) at the University of Warsaw.
+I gave the keynote at [Breakthroughs](https://inicjatywadoskonalosci.uw.edu.pl/en/breakthroughs-2025/), a University of Warsaw conference on new research in the humanities and social sciences.
 
-The conference brought together researchers working across the humanities and social sciences as part of the university’s Excellence Initiative – Research University programme. My keynote explored the relationship between speech technology, linguistic diversity, and the living languages that these technologies increasingly mediate.
+We started in 1780, with machines made to speak by hand, and worked our way up to neural networks. One stop along the way was Faber's Euphonia, a talking machine played with a keyboard and foot pedal. It scared people.
 
-It was a pleasure to contribute to a programme showcasing the breadth of interdisciplinary research taking place at the University of Warsaw.
+Today's systems sound far better, but mostly in big languages. A related language can help a small one: train on Dutch first, then teach the model Frisian. And then comes the harder question. How do we know the result works for the people who speak it? The usual test asks listeners to score sentences from 1 to 5. Imagine judging a violin that way, one note at a time in a soundproof room!
 
 ![Speaking Machines and Living Languages keynote at University of Warsaw](https://i.postimg.cc/4NKWdmBz/251017.png)

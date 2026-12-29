@@ -9,7 +9,7 @@ On 17 December 2026, I ran a workshop for doctoral candidates at the University 
 
 Proposal writing is covered well elsewhere. I was after the earlier question: how do you end up in the group that writes the proposal?
 
-The European Commission's [first monitoring report](https://data.europa.eu/doi/10.2777/6733555) on social sciences and humanities (SSH) in Horizon Europe has some useful numbers. Under topics flagged for SSH, 88% of projects funded in 2021–2023 had at least one SSH partner, and SSH partners got 25% of the budget. That doesn't tell us who was there when those projects were designed, so we worked on how to be.
+The European Commission's [first monitoring report](https://data.europa.eu/doi/10.2777/6733555) on social sciences and humanities (SSH) in Horizon Europe has some useful numbers. Under topics marked as SSH-relevant, 88% of projects funded in 2021–2023 had at least one SSH partner, and SSH partners got 25% of the budget. That doesn't tell us who was there when those projects were designed, so we worked on how to be.
 
 We read two real Horizon Europe calls and built consortia from a list of twelve candidate partners. Everyone rewrote their own project in three sentences for someone outside their field, and a partner explained it back while the author kept quiet. It's better to catch the misunderstandings in a seminar room than to hear them from a coordinator.
 

@@ -6,10 +6,9 @@ image: https://i.postimg.cc/wvB9K7th/wawa1.png
 ---
 On 9 June 2026, I gave a talk, "Who Governs the Spoken Word? Speech Tech, Minoritized Languages, and the Limits of AI Law," at the [AI & Marginalized Knowledge Systems: Challenges for Research and Society workshop](https://filozofia.uw.edu.pl/2026/06/ai-marginalized-knowledge-systems-challenges-for-research-and-society/) at the University of Warsaw.
 
-The workshop was organized as part of the seminar series of the Center for Research and Practice in Cultural Continuity, where I serve as a board member. It brought together researchers working on the relationship between AI and marginalized knowledge systems: minority languages, cultural heritage, and the ethical and social questions raised by new technologies.
+It's part of the seminar series of the Center for Research and Practice in Cultural Continuity, where I'm on the board.
 
-My talk examined the governance gaps that open up when speech technology extends into minoritized languages: who has standing to build, deploy, and regulate these systems, and where existing frameworks for language rights and AI law fail to anticipate the vulnerabilities of small speech communities.
-
+I say "minoritized" on purpose: languages get made small, by political, educational and economic decisions. And if that's so, someone is responsible for fixing their absence online. So who gets to build and regulate speech technology for them? Language rights law and AI law don't have a good answer for small speech communities yet.
 
 ![plan](https://i.postimg.cc/wvB9K7th/wawa1.png)
 ![slide](https://i.postimg.cc/cHJdqrKR/Screenshot-2026-08-13-at-15-08-54.png)

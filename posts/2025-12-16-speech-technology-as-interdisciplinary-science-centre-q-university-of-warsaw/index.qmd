@@ -4,19 +4,17 @@ date: 2025-12-16
 categories: [AI ethics, Language diversity, Talk]
 image: https://i.postimg.cc/286Xp0sN/Screenshot-2026-08-07-at-23-11-20.png
 ---
-On 16 December 2025, I gave a lecture entitled **“Speech Technology as Interdisciplinary Science”** at Centre Q — the Centre for Research on Culture, Language and Mind at the University of Warsaw.
+The day after my Winter School keynote I was at Centre Q, the Centre for Research on Culture, Language and Mind, for a lecture called "Speech Technology as Interdisciplinary Science".
 
-Artificial intelligence has revolutionized speech synthesis, yet these breakthroughs remain largely concentrated on a small number of major world languages. In this lecture, I explored the history of speech technology through an interactive journey from Wolfgang von Kempelen’s 18th-century speaking machine to contemporary neural architectures, examining how each era has reimagined what speech fundamentally is: physical resonance, encoded information, or learnable patterns.
+I began with Wolfgang von Kempelen's speaking machine from 1791 and ended with neural networks. Along the way the idea of what speech *is* keeps changing. First it's something you make with bellows and tubes, later it's information, and now it's a pattern a model can learn. There were live demos too, including small languages that sound surprisingly natural.
 
-Through examples from current research on low-resource languages, I discussed how modern speech technology can extend beyond major languages and support linguistic diversity. Live demonstrations showed how languages with limited digital resources can achieve increasingly natural speech synthesis with innovative machine learning approaches.
-
-The lecture also explored deeper questions about the relationship between human communication and technology:
+Then I asked:
 
 > What transforms when voice moves from embodied cultural practice to decontextualized acoustic reproduction?
 > When lived stimulation becomes technological stimulus?
 
-These questions highlight why speech technology increasingly requires contributions from the social sciences and humanities—not as auxiliary perspectives, but as essential ways of understanding what technological progress and breakthrough actually mean.
+Engineers can't answer those alone. We need the social sciences and humanities working on this from the start.
 
-More information about this event: [Centre for Research on Culture, Language and Mind, University of Warsaw](https://centrumq.uw.edu.pl/en/2025/12/lecture-by-matt-coler/)
+[Event page at Centre Q](https://centrumq.uw.edu.pl/en/2025/12/lecture-by-matt-coler/)
 
 ![Lecture on Speech Technology as Interdisciplinary Science at the University of Warsaw](https://i.postimg.cc/286Xp0sN/Screenshot-2026-08-07-at-23-11-20.png)

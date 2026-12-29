@@ -1,15 +1,13 @@
 ---
 title: "Speech Technology and Minority Language Preservation — Brussels"
-date: 2025-12-05
+date: 2025-09-24
 categories: [Language diversity, Talk]
 image: https://i.postimg.cc/mr2sKYy8/2512.png
 ---
-On 5 December 2025, I gave a talk on **“Speech Technology and Minority Language Preservation”** as part of the event *Regional and Minority Languages: Game Changer in the Digital World?* in Brussels, Belgium.
+On 24 September 2025, during the EU Week of Languages, I spoke in Brussels at *Regional and Minority Languages: Game Changer in the Digital World?*, hosted by the Representation of the European Region Tyrol–South Tyrol–Trentino.
 
-The event brought together researchers, policymakers, and stakeholders from across Europe to discuss how regional and minority languages can shape the future of digital technologies. My contribution focused on the role of speech technology in supporting linguistic diversity and ensuring that advances in AI benefit not only major world languages, but also the many languages that remain underrepresented in digital systems.
+AI can now clone a voice across languages in real time. But that only works for the languages that had plenty of data to begin with, and most small communities are locked out.
 
-Developing speech technologies for minority languages presents technical and societal challenges, from limited training data to appropriate evaluation methods and sustainable language resources. At the same time, these technologies offer new opportunities for language preservation, revitalisation, and participation in the digital world.
-
-The discussions highlighted the importance of collaboration between technology developers, language communities, researchers, and policymakers to build a more inclusive digital future.
+So I played two demos: a voice built from just 20 minutes of recordings, and another for Bildts, a small language spoken in Friesland, built with about seven hours. Dutch does a lot of the heavy lifting. I ended with an invitation: if you want to try this in your region, let's talk.
 
 ![Speaking about speech technology and minority language preservation in Brussels](https://i.postimg.cc/mr2sKYy8/2512.png)
