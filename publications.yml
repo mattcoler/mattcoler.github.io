@@ -44,14 +44,14 @@
   venue: "Interspeech 2026, Sydney"
   year: 2026
   url: https://doi.org/10.21437/interspeech.2026-1487
-  categories: [Conference paper, Multimodal AI]
+  categories: [Conference paper, Multimodal AI, Synthetic speech]
 
 - title: "Modeling sarcastic speech: Semantic and prosodic cues in a speech synthesis framework"
   authors: "Li, Z., Zhang, Y., Gao, X., Nayak, S. & Coler, M."
   venue: "Proceedings of the Annual Meeting of the Cognitive Science Society, 48 (CogSci 2026, Rio de Janeiro)"
   year: 2026
   url: https://escholarship.org/uc/item/3tb2f6sd
-  categories: [Conference paper, Multimodal AI]
+  categories: [Conference paper, Multimodal AI, Synthetic speech]
 
 - title: "AMuSeD: An attentive deep neural network for multimodal sarcasm detection incorporating bimodal data augmentation"
   authors: "Gao, X., Bansal, S., Gowda, K., Li, Z., Nayak, S., Kumar, N. & Coler, M."
@@ -103,7 +103,7 @@
   venue: "Proceedings of the Blizzard Challenge 2025"
   year: 2025
   url: https://doi.org/10.21437/blizzard.2025-1
-  categories: [Conference paper, Low-resource speech]
+  categories: [Conference paper, Low-resource speech, Synthetic speech]
 
 - title: "Enhancing standard and dialectal Frisian ASR: Multilingual fine-tuning and language identification for improved low-resource performance"
   authors: "Amooie, R., de Vries, W., Hao, Y., Dijkstra, J., Coler, M. & Wieling, M."
@@ -131,7 +131,7 @@
   venue: "13th ISCA Speech Synthesis Workshop (SSW 2025)"
   year: 2025
   url: https://doi.org/10.21437/ssw.2025-23
-  categories: [Conference paper, Multimodal AI]
+  categories: [Conference paper, Multimodal AI, Synthetic speech]
 
 - title: "Spoken in jest, detected in earnest: A systematic review of sarcasm recognition—multimodal fusion, challenges, and future prospects"
   authors: "Gao, X., Nayak, S. & Coler, M."
@@ -161,7 +161,7 @@
   venue: "Interspeech 2024"
   year: 2024
   url: https://doi.org/10.21437/interspeech.2024-1335
-  categories: [Conference paper, Low-resource speech]
+  categories: [Conference paper, Low-resource speech, Synthetic speech]
 
 - title: "A functional trade-off between prosodic and semantic cues in conveying sarcasm"
   authors: "Li, Z., Gao, X., Zhang, Y., Nayak, S. & Coler, M."
@@ -226,7 +226,7 @@
   venue: "ISCA Speech Synthesis Workshop (SSW)"
   year: 2023
   url: https://www.isca-archive.org/ssw_2023/li23_ssw.html
-  categories: [Conference paper, Multimodal AI]
+  categories: [Conference paper, Multimodal AI, Synthetic speech]
 
 - title: "Prosodic focus interpretation in spectrotemporally degraded speech by non-native listeners"
   authors: "Everhardt, M.K., Sarampalis, A., Coler, M., Başkent, D. & Lowie, W."
@@ -247,21 +247,21 @@
   venue: "Interspeech 2023"
   year: 2023
   url: https://doi.org/10.21437/interspeech.2023-2148
-  categories: [Conference paper, Low-resource speech]
+  categories: [Conference paper, Low-resource speech, Synthetic speech]
 
 - title: "Resource-efficient fine-tuning strategies for automatic MOS prediction in text-to-speech for low-resource languages"
   authors: "Do, P., Coler, M., Dijkstra, J. & Klabbers, E."
   venue: "Interspeech 2023"
   year: 2023
   url: https://doi.org/10.21437/interspeech.2023-2158
-  categories: [Conference paper, Low-resource speech]
+  categories: [Conference paper, Low-resource speech, Synthetic speech]
 
 - title: "Strategies in transfer learning for low-resource speech synthesis: Phone mapping, features input, and source language selection"
   authors: "Do, P., Coler, M., Dijkstra, J. & Klabbers, E."
   venue: "12th ISCA Speech Synthesis Workshop (SSW 2023)"
   year: 2023
   url: https://doi.org/10.21437/ssw.2023-4
-  categories: [Conference paper, Low-resource speech]
+  categories: [Conference paper, Low-resource speech, Synthetic speech]
 
 - title: "A contrastive study on the representation of \"Made in China\" in Chinese and U.S. newspapers"
   authors: "Wang, Y., Coler, M. & Redeker, G."
@@ -340,7 +340,7 @@
   venue: "Proceedings of the 1st Annual Meeting of the ELRA/ISCA SIG on Under-Resourced Languages (SIGUL 2022), 16–22"
   year: 2022
   url: https://aclanthology.org/2022.sigul-1.3/
-  categories: [Conference paper, Low-resource speech]
+  categories: [Conference paper, Low-resource speech, Synthetic speech]
 
 - title: "UniMorph 4.0: Universal Morphology"
   authors: "Batsuren, K., Goldman, O., Khalifa, S., Habash, N., Kieraś, W., Bella, G., … Coler, M., … Vylomova, E."
@@ -433,7 +433,7 @@
   venue: "Interspeech 2021"
   year: 2021
   url: https://doi.org/10.21437/interspeech.2021-1565
-  categories: [Conference paper, Low-resource speech]
+  categories: [Conference paper, Low-resource speech, Synthetic speech]
 
 
 # ---------- 2020 ----------
