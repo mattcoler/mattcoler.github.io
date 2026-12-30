@@ -144,6 +144,10 @@ See [Teaching](teaching.qmd) for courses and programs. Highlights: led developme
 
 - Coler, M., Neokleous, G. & Duarte, J. (2027). [The future of AI in foreign language classrooms: Towards human-centred and multilingual pedagogies](https://www.multilingual-matters.com/page/detail/?K=9781836680505). In G. Neokleous & J. Duarte (eds.), *Theoretical and Applied Perspectives on Enhancing Foreign Language Learning through the Pedagogical Use of AI*, 343–363. Multilingual Matters.
 
+**Recent journal article**
+
+- Kargakis, A., Harding, E. E., Coler, M. & Lowie, W. (in press). Investigating musical pitch as a cue for resolving prosodic stress ambiguity in artificial speech: Evidence from Dutch and Chinese listeners. *Frontiers in Language Sciences*.
+
 **Datasets**
 
 - Gao, X., Wang, B.X., Zhang, M., Huang, S., Li, Z., Nayak, S. & Coler, M. (2025). *[MCSD 1.0: Multimodal Chinese Sarcasm Dataset](https://doi.org/10.34894/A0NLTQ)*. DataverseNL.

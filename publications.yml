@@ -18,6 +18,13 @@
 
 
 # ---------- 2026 ----------
+- title: "Investigating musical pitch as a cue for resolving prosodic stress ambiguity in artificial speech: Evidence from Dutch and Chinese listeners"
+  authors: "Kargakis, A., Harding, E. E., Coler, M. & Lowie, W."
+  venue: "Frontiers in Language Sciences, in press"
+  year: 2026
+  url: https://doi.org/10.31234/osf.io/9qkt5_v2
+  categories: [Journal article, Prosody, Synthetic speech]
+
 # Title provisional (submitted version was cut off); confirm against camera-ready and add ISCA Archive url when out.
 - title: "Beyond binary classification: A modality-aware mixture-of-experts network for multimodal sarcasm detection"
   authors: "Gao, X., Li, Z., Wang, B. X., Nayak, S. & Coler, M."
@@ -67,13 +74,6 @@
   # DOI 10.51751/dujal27654 is printed on the article page but not registered with Crossref (Nov 2026); switch back once it resolves.
   url: https://dujal.nl/article/view/27654
   categories: [Journal article, Prosody]
-
-- title: "Investigating musical pitch as a cue for resolving prosodic stress ambiguity in artificial speech: Evidence from Dutch and Chinese listeners"
-  authors: "Kargakis, A., Harding, E., Coler, M. & Lowie, W."
-  venue: "PsyArXiv preprint"
-  year: 2026
-  url: https://doi.org/10.31234/osf.io/9qkt5_v2
-  categories: [Preprint, Prosody]
 
 - title: "Precision-weighting across domains: A predictive coding framework for language-music integration under uncertainty"
   authors: "Kargakis, A., Harding, E., Coler, M. & Lowie, W."
